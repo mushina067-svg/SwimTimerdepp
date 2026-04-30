@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="W·Dashboard">
+<meta name="theme-color" content="#050d1a">
+<title>Wottrich · Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-logo">
+    <svg viewBox="0 0 30 30" width="22" height="22">
+      <polyline points="2,15 6,15 8,10 10,20 12,12 14,18 16,15 20,15 21.5,11 23,19 24.5,12 26,18 28,15" fill="none" stroke="#3b9eff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div>
+    <div class="hdr-title">Wottrich · <span>Dashboard</span></div>
+    <div class="hdr-sub">ANÁLISIS DE RENDIMIENTO</div>
+  </div>
+  <div class="hdr-right">
+    <button class="btn-export-db" id="btn-export-db">↓ Backup JSON</button>
+    <label class="btn-import" id="btn-import-db-lbl">
+      ↑ Importar JSON
+      <input type="file" id="inp-import-db" accept=".json" style="display:none">
+    </label>
+    <label class="btn-import" id="btn-import-lbl">
+      ＋ Importar Excel
+      <input type="file" id="inp-import-xlsx" accept=".xlsx" style="display:none">
+    </label>
+  </div>
+</div>
+
+<!-- Drop Zone para Drag & Drop -->
+<div id="drop-zone" class="drop-zone">
+  <div class="drop-zone-content">
+    <span class="drop-icon">📁</span>
+    <span>Arrastra y suelta archivos Excel o JSON aquí</span>
+    <span class="drop-sub">o haz clic en los botones de arriba</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" data-tab="dashboard">Dashboard</button>
+  <button class="tab" data-tab="swimmers">Nadadores</button>
+  <button class="tab" data-tab="sessions">Sesiones</button>
+  <button class="tab" data-tab="progress">Progresión</button>
+  <button class="tab" data-tab="competitions">Competencias</button>
+</div>
+
+<!-- Loading Spinner -->
+<div id="loading-overlay" class="loading-overlay" style="display:none">
+  <div class="loading-spinner"></div>
+  <div class="loading-text">Procesando datos...</div>
+</div>
+
+<!-- DASHBOARD VIEW -->
+<div class="view active" id="view-dashboard">
+  <div class="scroll" id="dashboard-content"></div>
+</div>
+
+<!-- SWIMMERS -->
+<div class="view" id="view-swimmers">
+  <div class="scroll" id="swimmers-content"></div>
+</div>
+
+<!-- SESSIONS -->
+<div class="view" id="view-sessions">
+  <div class="scroll" id="sessions-content"></div>
+</div>
+
+<!-- PROGRESS -->
+<div class="view" id="view-progress">
+  <div class="scroll" id="progress-content"></div>
+</div>
+
+<!-- SWIMMER DETAIL VIEW -->
+<div class="view" id="view-detail">
+  <div class="detail-header" id="detail-header"></div>
+  <div class="scroll" id="detail-content"></div>
+</div>
+
+<!-- COMPETENCIAS -->
+<div class="view" id="view-competitions">
+  <div class="scroll" id="competitions-content"></div>
+</div>
+
+<!-- SESSION MODAL -->
+<div class="modal-overlay" id="session-modal">
+  <div class="modal-box">
+    <div class="modal-hdr">
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-actions">
+        <button class="btn-modal-pdf" id="modal-pdf-btn">📄 PDF</button>
+        <button class="btn-close" id="close-modal-btn">×</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-footer" id="modal-footer" style="display:none;">
+      <textarea id="session-notes" class="form-inp" placeholder="Añadir notas sobre esta sesión..."></textarea>
+      <button class="btn-save-notes" id="save-notes-btn">Guardar notas</button>
+    </div>
+  </div>
+</div>
+
+<div class="import-toast" id="import-toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
